@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Keuangan</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#2196F3;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1976D2;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+
+.summary{
+    margin-top:20px;
+    background:#eee;
+    padding:15px;
+    border-radius:8px;
+}
+
+.delete{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Manajemen Keuangan</h2>
+
+<input type="text" id="keterangan" placeholder="Keterangan">
+
+<input type="number" id="jumlah" placeholder="Jumlah Uang">
+
+<select id="jenis">
+    <option value="Pemasukan">Pemasukan</option>
+    <option value="Pengeluaran">Pengeluaran</option>
+</select>
+
+<button onclick="tambahData()">Tambah Data</button>
+
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Keterangan</th>
+<th>Jenis</th>
+<th>Jumlah</th>
+<th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="dataKeuangan"></tbody>
+
+</table>
+
+<div class="summary">
+<h3>Ringkasan</h3>
+
+<p>Total Pemasukan :
+Rp <span id="masuk">0</span></p>
+
+<p>Total Pengeluaran :
+Rp <span id="keluar">0</span></p>
+
+<h2>Saldo :
+Rp <span id="saldo">0</span></h2>
+
+</div>
+
+</div>
+
+<script>
+
+let data=[];
+
+function tambahData(){
+
+let ket=document.getElementById("keterangan").value;
+let jumlah=parseInt(document.getElementById("jumlah").value);
+let jenis=document.getElementById("jenis").value;
+
+if(ket=="" || isNaN(jumlah)){
+    alert("Lengkapi data!");
+    return;
+}
+
+data.push({
+    ket,
+    jumlah,
+    jenis
+});
+
+document.getElementById("keterangan").value="";
+document.getElementById("jumlah").value="";
+
+tampilkan();
+
+}
+
+function hapus(index){
+    data.splice(index,1);
+    tampilkan();
+}
+
+function tampilkan(){
+
+let tbody=document.getElementById("dataKeuangan");
+
+tbody.innerHTML="";
+
+let pemasukan=0;
+let pengeluaran=0;
+
+data.forEach((item,index)=>{
+
+if(item.jenis=="Pemasukan"){
+    pemasukan+=item.jumlah;
+}else{
+    pengeluaran+=item.jumlah;
+}
+
+tbody.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${item.ket}</td>
+<td>${item.jenis}</td>
+<td>Rp ${item.jumlah.toLocaleString()}</td>
+<td>
+<button class="delete" onclick="hapus(${index})">Hapus</button>
+</td>
+</tr>
+`;
+
+});
+
+document.getElementById("masuk").innerHTML=pemasukan.toLocaleString();
+document.getElementById("keluar").innerHTML=pengeluaran.toLocaleString();
+document.getElementById("saldo").innerHTML=(pemasukan-pengeluaran).toLocaleString();
+
+}
+
+</script>
+
+</body>
+</html>
